@@ -34,25 +34,52 @@ public class Lexer {
         }
     }
 
-    Optional<List<Token>> scanTokens() {
-        String[] clauses = source.split("(?<=\\.)");
-
-        for (String clause : clauses) {
-            if(!endsWithColon(clause)) {
-                return Optional.empty();
-            }
-            Optional<String> name = functorName(clause);
-            if (!name.isPresent()) {
-                return Optional.empty();
-            }
-        
-
-            
-        }
-        //tokens.add(new Token(EOF, "", null, line)); 
-        return Optional.of(tokens);
+    List<Token> scanTokens() {
+    while (!isAtEnd()) {
+        // We are at the beginning of the next lexeme.
+        start = current;
+        scanToken();
+    }
+    //tokens.add(new Token(EOF, "", null, line));
+    return tokens;
     }
 
+    private boolean isAtEnd() {
+        return current >= source.length();
+    }
+
+    private void scanToken() {
+        char c = advance();
+        //switch (c) {
+        //case '(': addToken(LEFT_PAREN); break;
+        //case ')': addToken(RIGHT_PAREN); break;
+        //case '{': addToken(LEFT_BRACE); break;
+        //case '}': addToken(RIGHT_BRACE); break;
+        //case ',': addToken(COMMA); break;
+        //case '.': addToken(DOT); break;
+        //case '-': addToken(MINUS); break;
+        //case '+': addToken(PLUS); break;
+        //case ';': addToken(SEMICOLON); break;
+        //case '*': addToken(STAR); break;
+        //}
+    }
+
+    private char advance() {
+        current++;
+        return source.charAt(current - 1);
+    }
+    
+    /*
+    private void addToken(TokenType type) {
+        addToken(type, null);
+    }
+    
+    private void addToken(TokenType type, Object literal) {
+        String text = source.substring(start, current);
+        tokens.add(new Token(type, text, literal, line));
+    }*/
+
+    /*
     private Optional<String> functorName(String s) {
     int i = s.indexOf('(');
     if (i == -1) {
@@ -63,5 +90,8 @@ public class Lexer {
 
     private boolean endsWithColon(String str) {
         return str.length() > 0 && str.charAt(str.length() - 1) == '.';
+
+        
     }
+        */
 }
