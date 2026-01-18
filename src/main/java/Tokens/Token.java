@@ -1,5 +1,5 @@
 package Tokens;
 
-public class Token {
+public abstract class Token {
     
 }
